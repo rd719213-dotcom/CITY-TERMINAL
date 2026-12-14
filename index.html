@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CITY TERMINAL</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#080d12;
+  color:#e5f5ed;
+  font-family:monospace;
+}
+header{
+  padding:22px 16px;
+  background:#101b20;
+  border-bottom:2px solid #00d68f;
+}
+h1{
+  margin:0;
+  color:#00e69a;
+  font-size:25px;
+}
+header p{color:#9ab5aa;font-size:12px}
+main{padding:16px}
+.status{color:#00e69a;font-size:13px}
+#screen{
+  background:#050908;
+  border:1px solid #1d6049;
+  border-radius:9px;
+  padding:14px;
+  min-height:300px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+}
+.line{color:#c9e9d8}
+.inputrow{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+input{
+  flex:1;
+  min-width:0;
+  background:#101b20;
+  color:#00ed9c;
+  border:1px solid #267b5c;
+  padding:13px;
+  border-radius:6px;
+  font-family:monospace;
+}
+button{
+  background:#00bd7d;
+  color:#001b12;
+  border:0;
+  border-radius:6px;
+  padding:12px 17px;
+  font-weight:bold;
+}
+footer{
+  color:#829c91;
+  text-align:center;
+  padding:25px 10px;
+  font-size:12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>CITY TERMINAL</h1>
+  <p>MY ANDROID TERMINAL & SOFTWARE PLATFORM</p>
+  <div class="status">● SYSTEM INTERFACE READY</div>
+</header>
+<main>
+  <div id="screen">Welcome to CITY TERMINAL
+
+Your software journey starts here.
+
+Type help to see available demo commands.
+
+city@terminal:~$ </div>
+  <div class="inputrow">
+    <input id="command" placeholder="Enter command..." autocomplete="off">
+    <button onclick="runCommand()">RUN</button>
+  </div>
+</main>
+<footer>
+  CITY TERMINAL © 2026
+  <br>Version 1.0 - Development Preview
+</footer>
+<script>
+const screen=document.getElementById("screen");
+const input=document.getElementById("command");
+
+function runCommand(){
+ const cmd=input.value.trim();
+ if(!cmd)return;
+ let output="";
+ const parts=cmd.split(" ");
+ const name=parts[0];
+
+ switch(name){
+  case "help":
+   output="Available demo commands:\nhelp\nabout\nwhoami\npwd\nls\ndate\nclear\necho";
+   break;
+  case "about":
+   output="CITY TERMINAL\nAndroid terminal development project.";
+   break;
+  case "whoami":
+   output="city-user";
+   break;
+  case "pwd":
+   output="/home/city";
+   break;
+  case "ls":
+   output="projects  documents  downloads";
+   break;
+  case "date":
+   output=new Date().toString();
+   break;
+  case "echo":
+   output=cmd.substring(5);
+   break;
+  case "clear":
+   screen.textContent="CITY TERMINAL\n\ncity@terminal:~$ ";
+   input.value="";
+   return;
+  default:
+   output="Demo command not found. Type help.";
+ }
+ screen.textContent+="\ncity@terminal:~$ "+cmd+"\n"+output+"\ncity@terminal:~$ ";
+ input.value="";
+ screen.scrollTop=screen.scrollHeight;
+}
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")runCommand();
+});
+</script>
+</body>
+</html>
+
